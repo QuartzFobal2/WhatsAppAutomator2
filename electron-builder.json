@@ -1,0 +1,91 @@
+{
+  "appId": "com.whatsapp.automation",
+  "productName": "WhatsApp Automation",
+  "copyright": "Copyright © 2024",
+  "directories": {
+    "output": "release",
+    "buildResources": "build"
+  },
+  "files": [
+    "dist/**/*",
+    "electron/**/*",
+    "package.json",
+    "!electron/**/*.backup",
+    "!electron/**/*.test.*",
+    "!**/node_modules/**/*",
+    "!**/*.map",
+    "!**/*.d.ts",
+    "!**/test/**/*",
+    "!**/tests/**/*",
+    "!**/*.spec.*",
+    "!**/*.test.*"
+  ],
+  "extraResources": [
+    {
+      "from": "node_modules/whatsapp-web.js",
+      "to": "whatsapp-web.js",
+      "filter": ["**/*"]
+    }
+  ],
+  "asar": true,
+  "asarUnpack": [
+    "node_modules/better-sqlite3/**/*",
+    "node_modules/whatsapp-web.js/**/*"
+  ],
+  "mac": {
+    "category": "public.app-category.productivity",
+    "target": ["dmg", "zip"],
+    "icon": "build/icon.icns",
+    "hardenedRuntime": true,
+    "gatekeeperAssess": false,
+    "entitlements": "build/entitlements.mac.plist",
+    "entitlementsInherit": "build/entitlements.mac.plist",
+    "identity": null
+  },
+  "win": {
+    "target": [
+      {
+        "target": "nsis",
+        "arch": ["x64"]
+      },
+      {
+        "target": "portable",
+        "arch": ["x64"]
+      }
+    ],
+    "icon": "build/icon.ico",
+    "requestedExecutionLevel": "asInvoker",
+    "signAndEditExecutable": false,
+    "signDlls": false,
+    "verifyUpdateCodeSignature": false
+  },
+  "linux": {
+    "target": ["AppImage", "deb"],
+    "category": "Utility",
+    "icon": "build/icon.png"
+  },
+  "nsis": {
+    "oneClick": false,
+    "allowToChangeInstallationDirectory": true,
+    "createDesktopShortcut": true,
+    "createStartMenuShortcut": true,
+    "shortcutName": "WhatsApp Automation",
+    "include": "build/installer.nsh",
+    "installerIcon": "build/icon.ico",
+    "uninstallerIcon": "build/icon.ico",
+    "installerHeaderIcon": "build/icon.ico",
+    "deleteAppDataOnUninstall": false,
+    "runAfterFinish": false
+  },
+  "portable": {
+    "artifactName": "${productName}-${version}-portable.${ext}"
+  },
+  "publish": {
+    "provider": "github",
+    "owner": "your-username",
+    "repo": "whatsapp-automation"
+  },
+  "buildVersion": "1",
+  "compression": "normal",
+  "removePackageScripts": false
+}
