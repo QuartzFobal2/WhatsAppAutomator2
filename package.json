@@ -134,7 +134,7 @@
     "@vitejs/plugin-react": "^4.7.0",
     "autoprefixer": "^10.4.20",
     "drizzle-kit": "^0.31.4",
-    "@electron/rebuild": "^3.7.0",
+    "@electron/rebuild": "^4.0.1",
     "electron": "^38.0.0",
     "electron-builder": "^26.0.12",
     "esbuild": "^0.25.0",
